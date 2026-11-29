@@ -1,7 +1,7 @@
 # LittleShield — Front-end structure
 Run with a local server (XAMPP `htdocs` or VS Code Live Server). Components load with fetch(), which does not work from file://.
 
-- `index.html, about.html, vaccines.html, hospitals.html, login.html, signup.html` — public pages
+- `index.php, about.php, vaccines.php, hospitals.php, login.php, signup.php` — public pages
 - `pages/parent/` dashboard, children, vaccination-dates, book-hospital, my-requests, reports, profile
 - `pages/hospital/` dashboard, appointments, profile
 - `pages/admin/` dashboard, children, schedule, reports, vaccines, requests, bookings, hospitals

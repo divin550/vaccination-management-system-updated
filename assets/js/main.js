@@ -4,11 +4,11 @@
 (async function () {
   const body = document.body, root = body.dataset.root || '';
 
-  // 1) Load components: <div data-include="navbar"></div> -> components/navbar.html
+  // 1) Load components: <div data-include="navbar"></div> -> components/navbar.php
   const slots = [...document.querySelectorAll('[data-include]')];
   await Promise.all(slots.map(async el => {
     try {
-      const html = await (await fetch(`${root}components/${el.dataset.include}.html`)).text();
+      const html = await (await fetch(`${root}components/${el.dataset.include}.php`)).text();
       el.outerHTML = html.replaceAll('{{root}}', root);
     } catch (e) { console.error('Component failed:', el.dataset.include, e); }
   }));

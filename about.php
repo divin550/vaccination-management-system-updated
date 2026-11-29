@@ -18,7 +18,7 @@
 <div class="col-md-4"><div class="ls-card"><span class="ic ic-peach mb-3"><i class="bi bi-people-fill"></i></span><h3>Parents</h3><p>Register children, see upcoming vaccine dates, book hospitals and view reports.</p></div></div>
 <div class="col-md-4"><div class="ls-card"><span class="ic ic-sky mb-3"><i class="bi bi-hospital-fill"></i></span><h3>Hospitals</h3><p>Receive appointments and mark each child as vaccinated or not.</p></div></div>
 <div class="col-md-4"><div class="ls-card"><span class="ic ic-butter mb-3"><i class="bi bi-shield-check"></i></span><h3>Admins</h3><p>Manage hospitals, vaccine availability, requests and reports.</p></div></div></div></div></section>
-<section class="bg-card"><div class="container text-center"><img src="assets/images/mascot.png" alt="" style="height:140px"><h2 class="sec-title mt-3">Ready to start?</h2><a href="signup.html" class="btn btn-ls btn-forest mt-2">Create an Account</a></div></section>
+<section class="bg-card"><div class="container text-center"><img src="assets/images/mascot.png" alt="" style="height:140px"><h2 class="sec-title mt-3">Ready to start?</h2><a href="signup.php" class="btn btn-ls btn-forest mt-2">Create an Account</a></div></section>
 <div data-include="footer"></div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="assets/js/main.js"></script>

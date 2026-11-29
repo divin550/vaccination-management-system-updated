@@ -27,7 +27,7 @@
         <h1>Happy kids, <span class="hl">protected</span> every step.</h1>
         <p class="lead mb-4">LittleShield helps parents keep vaccinations organised, find a nearby hospital and book appointments, all in one friendly place.</p>
         <div class="d-flex flex-wrap gap-3">
-          <a href="signup.html" class="btn btn-ls btn-sage">Get Started</a>
+          <a href="signup.php" class="btn btn-ls btn-sage">Get Started</a>
           <a href="#vaccines" class="btn btn-ls btn-outline-light-ls">Explore Vaccines</a>
         </div>
       </div>
@@ -69,8 +69,8 @@
     <div class="row g-4">
       <div class="col-md-6 col-lg-3"><div class="ls-card"><div class="thumb" style="background:var(--sky)"><img src="assets/images/vaccine-character.png" alt=""></div><h3>Vaccine Information</h3><p>Learn what each vaccine is for and when it is recommended.</p><a href="#vaccines" class="ls-link">Browse vaccines</a></div></div>
       <div class="col-md-6 col-lg-3"><div class="ls-card"><div class="thumb" style="background:var(--sage)"><img src="assets/images/hospital.png" alt=""></div><h3>Hospital Finder</h3><p>Search hospitals registered on LittleShield.</p><a href="#hospitals" class="ls-link">Find a hospital</a></div></div>
-      <div class="col-md-6 col-lg-3"><div class="ls-card"><div class="thumb" style="background:var(--peach)"><i class="bi bi-calendar2-check-fill" style="font-size:3.4rem;color:var(--forest)"></i></div><h3>Appointment Booking</h3><p>Request a vaccination slot at the hospital you choose.</p><a href="signup.html" class="ls-link">Sign up to book</a></div></div>
-      <div class="col-md-6 col-lg-3"><div class="ls-card"><div class="thumb" style="background:var(--butter)"><img src="assets/images/record-booklet.png" alt=""></div><h3>Vaccination Records</h3><p>Keep a clear history of every completed vaccine.</p><a href="login.html" class="ls-link">Open records</a></div></div>
+      <div class="col-md-6 col-lg-3"><div class="ls-card"><div class="thumb" style="background:var(--peach)"><i class="bi bi-calendar2-check-fill" style="font-size:3.4rem;color:var(--forest)"></i></div><h3>Appointment Booking</h3><p>Request a vaccination slot at the hospital you choose.</p><a href="signup.php" class="ls-link">Sign up to book</a></div></div>
+      <div class="col-md-6 col-lg-3"><div class="ls-card"><div class="thumb" style="background:var(--butter)"><img src="assets/images/record-booklet.png" alt=""></div><h3>Vaccination Records</h3><p>Keep a clear history of every completed vaccine.</p><a href="login.php" class="ls-link">Open records</a></div></div>
     </div>
   </div>
 </section>
@@ -84,12 +84,12 @@
       <p class="sec-lead mb-4">A few of the vaccines you can find on LittleShield.</p>
       <div class="row g-3">
         <!-- BACKEND: loop vaccines here -->
-        <div class="col-md-6"><div class="ls-card" style="background:var(--soft-beige);border-top:6px solid var(--sky)"><span class="badge-age">At birth</span><h3 class="mt-3">BCG</h3><p>Helps protect against serious forms of tuberculosis.</p><a href="vaccines.html" class="ls-link">View details</a></div></div>
-        <div class="col-md-6"><div class="ls-card" style="background:var(--soft-beige);border-top:6px solid var(--peach)"><span class="badge-age">6 weeks</span><h3 class="mt-3">Polio (OPV)</h3><p>Protects children from the poliovirus.</p><a href="vaccines.html" class="ls-link">View details</a></div></div>
-        <div class="col-md-6"><div class="ls-card" style="background:var(--soft-beige);border-top:6px solid var(--butter)"><span class="badge-age">9 months</span><h3 class="mt-3">Measles</h3><p>Guards against measles and its complications.</p><a href="vaccines.html" class="ls-link">View details</a></div></div>
-        <div class="col-md-6"><div class="ls-card" style="background:var(--soft-beige);border-top:6px solid var(--sage)"><span class="badge-age">10 weeks</span><h3 class="mt-3">Pentavalent</h3><p>One shot covering five serious childhood illnesses.</p><a href="vaccines.html" class="ls-link">View details</a></div></div>
+        <div class="col-md-6"><div class="ls-card" style="background:var(--soft-beige);border-top:6px solid var(--sky)"><span class="badge-age">At birth</span><h3 class="mt-3">BCG</h3><p>Helps protect against serious forms of tuberculosis.</p><a href="vaccines.php" class="ls-link">View details</a></div></div>
+        <div class="col-md-6"><div class="ls-card" style="background:var(--soft-beige);border-top:6px solid var(--peach)"><span class="badge-age">6 weeks</span><h3 class="mt-3">Polio (OPV)</h3><p>Protects children from the poliovirus.</p><a href="vaccines.php" class="ls-link">View details</a></div></div>
+        <div class="col-md-6"><div class="ls-card" style="background:var(--soft-beige);border-top:6px solid var(--butter)"><span class="badge-age">9 months</span><h3 class="mt-3">Measles</h3><p>Guards against measles and its complications.</p><a href="vaccines.php" class="ls-link">View details</a></div></div>
+        <div class="col-md-6"><div class="ls-card" style="background:var(--soft-beige);border-top:6px solid var(--sage)"><span class="badge-age">10 weeks</span><h3 class="mt-3">Pentavalent</h3><p>One shot covering five serious childhood illnesses.</p><a href="vaccines.php" class="ls-link">View details</a></div></div>
       </div>
-      <a href="vaccines.html" class="btn btn-ls btn-forest mt-4">See all vaccines</a>
+      <a href="vaccines.php" class="btn btn-ls btn-forest mt-4">See all vaccines</a>
     </div>
   </div></div>
 </section>
@@ -112,7 +112,7 @@
         <div class="col-md-6"><div class="ls-card hospital-card"><h3>Green Valley Medical</h3><p class="mb-2"><i class="bi bi-geo-alt-fill"></i> Islamabad</p><a href="#" class="ls-link">View hospital</a></div></div>
       </div>
       <p id="noHospitals" class="mt-3 fw-semibold" hidden>No hospitals match your search. Try a different name or area.</p>
-      <a href="hospitals.html" class="btn btn-ls btn-forest mt-4">Find a Hospital</a>
+      <a href="hospitals.php" class="btn btn-ls btn-forest mt-4">Find a Hospital</a>
     </div>
     <div class="col-lg-5 text-center"><img src="assets/images/hospital.png" alt="Cheerful children's hospital" class="img-fluid"></div>
   </div></div>
@@ -146,7 +146,7 @@
 <!-- 10. FINAL CTA -->
 <section class="bg-soft" style="padding:4rem 0 5rem">
   <div class="container"><div class="cta-box"><div class="row align-items-center g-4">
-    <div class="col-md-8"><h2 class="mb-3">Ready to shield your little one?</h2><p>Create a free account and start tracking vaccinations today.</p><a href="signup.html" class="btn btn-ls btn-sage mt-2">Create an Account</a></div>
+    <div class="col-md-8"><h2 class="mb-3">Ready to shield your little one?</h2><p>Create a free account and start tracking vaccinations today.</p><a href="signup.php" class="btn btn-ls btn-sage mt-2">Create an Account</a></div>
     <div class="col-md-4 text-center"><img src="assets/images/mascot.png" alt="LittleShield mascot giving a thumbs up" class="img-fluid"></div>
   </div></div></div>
 </section>
