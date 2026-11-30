@@ -10,6 +10,31 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $email = $_POST['email'];
     $password = $_POST['password'];
 
+    // NEW: CHECK IF EMAIL ALREADY EXISTS
+    // Search for the email in both parents and hospitals tables
+    $checkEmail = "SELECT email FROM parents WHERE email = ?
+                   UNION
+                   SELECT email FROM hospitals WHERE email = ?";
+
+    $checkStmt = mysqli_prepare($con, $checkEmail);
+
+    // Send the same email to both question marks
+    mysqli_stmt_bind_param($checkStmt, "ss", $email, $email);
+
+    mysqli_stmt_execute($checkStmt);
+
+    $emailResult = mysqli_stmt_get_result($checkStmt);
+
+    // If email is found, stop registration
+    if (mysqli_num_rows($emailResult) > 0) {
+
+        die("This email is already registered. Please use another email.");
+
+    }
+
+    // Close the email-check statement
+    mysqli_stmt_close($checkStmt);
+
     // Hash password
     $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
