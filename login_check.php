@@ -11,29 +11,39 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $email = $_POST['email'];
     $password = $_POST['password'];
 
+    // Set table, dashboard, ID column and name column
     if ($role === "parent") {
-
         $table = "parents";
         $dashboard = "pages/parent/dashboard.php";
-    } elseif ($role === "hospital") {
+        $idColumn = "parent_id";
+        $nameColumn = "full_name";
 
+    } elseif ($role === "hospital") {
         $table = "hospitals";
         $dashboard = "pages/hospital/dashboard.php";
-    } elseif ($role === "admin") {
+        $idColumn = "hospital_id";
+        $nameColumn = "hospital_name";
 
+    } elseif ($role === "admin") {
         $table = "admin";
         $dashboard = "pages/admin/dashboard.php";
-    } else {
+        $idColumn = "admin_id";
+        $nameColumn = "full_name";
 
+    } else {
         die("Invalid role selected.");
     }
 
+    // Find user by email
     $sql = "SELECT * FROM $table WHERE email = ?";
 
     $stmt = mysqli_prepare($con, $sql);
 
-    mysqli_stmt_bind_param($stmt, "s", $email);
+    if (!$stmt) {
+        die("Database error: " . mysqli_error($con));
+    }
 
+    mysqli_stmt_bind_param($stmt, "s", $email);
     mysqli_stmt_execute($stmt);
 
     $result = mysqli_stmt_get_result($stmt);
@@ -42,20 +52,36 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         $user = mysqli_fetch_assoc($result);
 
+        // Verify password
         if (password_verify($password, $user['password'])) {
 
-            $_SESSION['user_id'] = $user['parent_id'];
+            // Generate a new session ID after login
+            session_regenerate_id(true);
+
+            // Common session data
             $_SESSION['user_email'] = $user['email'];
+            $_SESSION['user_name'] = $user[$nameColumn];
             $_SESSION['role'] = $role;
+
+            // Store the correct ID according to the role
+            if ($role === "parent") {
+                $_SESSION['parent_id'] = $user[$idColumn];
+
+            } elseif ($role === "hospital") {
+                $_SESSION['hospital_id'] = $user[$idColumn];
+
+            } elseif ($role === "admin") {
+                $_SESSION['admin_id'] = $user[$idColumn];
+            }
 
             header("Location: $dashboard");
             exit();
-        } else {
 
+        } else {
             echo "Incorrect password.";
         }
-    } else {
 
+    } else {
         echo "No account found with this email.";
     }
 
@@ -63,3 +89,4 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 }
 
 ?>
+
