@@ -38,17 +38,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $weight,
         $health_notes
     );
-     if (mysqli_stmt_execute($stmt)) {
+    if (mysqli_stmt_execute($stmt)) {
 
         header("Location: children.php");
         exit();
-
     } else {
 
         echo "Error: " . mysqli_stmt_error($stmt);
-
     }
     mysqli_stmt_close($stmt);
-}else {
+} else {
     echo "Invalid request.";
 }

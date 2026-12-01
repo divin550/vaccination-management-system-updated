@@ -24,7 +24,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (mysqli_num_rows($emailResult) > 0) {
 
         die("This email is already registered. Please use another email.");
-
     }
 
     mysqli_stmt_close($checkStmt);
@@ -53,11 +52,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $email,
             $hashedPassword
         );
-
-    }
-
-
-    elseif ($role === "hospital") {
+    } elseif ($role === "hospital") {
 
         $name = $_POST['hospital-name'];
         $phone = $_POST['hospital-phone'];
@@ -80,10 +75,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $email,
             $hashedPassword
         );
-
-    }
-
-    else {
+    } else {
         die("Invalid registration role.");
     }
 
@@ -92,18 +84,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         header("Location: login.php");
         exit();
-
     } else {
 
         echo "Error: " . mysqli_stmt_error($stmt);
-
     }
-
 } else {
 
     header("Location: signup.php");
     exit();
-
 }
 
 ?>

@@ -15,17 +15,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         $table = "parents";
         $dashboard = "pages/parent/dashboard.php";
-
     } elseif ($role === "hospital") {
 
         $table = "hospitals";
         $dashboard = "pages/hospital/dashboard.php";
-
     } elseif ($role === "admin") {
 
         $table = "admins";
         $dashboard = "pages/admin/dashboard.php";
-
     } else {
 
         die("Invalid role selected.");
@@ -53,17 +50,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             header("Location: $dashboard");
             exit();
-
         } else {
 
             echo "Incorrect password.";
-
         }
-
     } else {
 
         echo "No account found with this email.";
-
     }
 
     mysqli_stmt_close($stmt);
