@@ -13,5 +13,5 @@
     <a class="side-link" data-nav="hospitals" href="{{root}}pages/admin/hospitals.php"><i class="bi bi-hospital"></i> Hospitals</a>
   </nav>
   <div class="side-mascot"><img src="{{root}}assets/images/mascot.png" alt=""></div>
-  <a class="side-link" href="{{root}}login.php"><i class="bi bi-box-arrow-left"></i> Logout</a>
+  <a class="side-link" href="{{root}}logout.php"><i class="bi bi-box-arrow-left"></i> Logout</a>
 </aside>

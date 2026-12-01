@@ -21,7 +21,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $dashboard = "pages/hospital/dashboard.php";
     } elseif ($role === "admin") {
 
-        $table = "admins";
+        $table = "admin";
         $dashboard = "pages/admin/dashboard.php";
     } else {
 

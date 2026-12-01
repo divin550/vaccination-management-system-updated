@@ -12,5 +12,5 @@
     <a class="side-link" data-nav="profile" href="{{root}}pages/parent/profile.php"><i class="bi bi-person-circle"></i> My Profile</a>
   </nav>
   <div class="side-mascot"><img src="{{root}}assets/images/mascot.png" alt=""></div>
-  <a class="side-link" href="{{root}}login.php"><i class="bi bi-box-arrow-left"></i> Logout</a>
+  <a class="side-link" href="{{root}}logout.php"><i class="bi bi-box-arrow-left"></i> Logout</a>
 </aside>
