@@ -5,12 +5,12 @@ session_start();
 
 require_once __DIR__ . "/../../config/db.php";
 
-if (!isset($_SESSION["user_id"]) || $_SESSION["role"] !== "parent") {
+if (!isset($_SESSION["parent_id"]) || $_SESSION["role"] !== "parent") {
     echo "<script>alert('Please log in as a parent first.'); window.location = '../login.php'</script>";
 }
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $parent_id = $_SESSION["user_id"];
+    $parent_id = $_SESSION["parent_id"];
     $name = $_POST['child-name'];
     $dob = $_POST['dob'];
     $gender = $_POST['gender'];

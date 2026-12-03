@@ -1,5 +1,23 @@
+<?php
+session_start();
+require_once __DIR__ . "/../../config/db.php";
+if (!isset($_SESSION["parent_id"]) || $_SESSION["role"] !== "parent") {
+    header("Location: ../../index.php");
+    exit();
+}
+
+$parent_id = $_SESSION["parent_id"];
+
+$sql = "SELECT * FROM children WHERE parent_id = ?";
+$stmt = mysqli_prepare($con, $sql);
+mysqli_stmt_bind_param($stmt, "i", $parent_id);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
+?>
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +29,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="../../assets/css/style.css" rel="stylesheet">
 </head>
+
 <body data-root="../../" data-role="parent" data-page="children" data-title="My Children">
     <div data-include="sidebar-parent"></div>
 
@@ -39,21 +58,29 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr>
-                                        <td>Zayan Khan</td>
-                                        <td>2024-03-14</td>
-                                        <td>Boy</td>
-                                        <td>B+</td>
-                                        <td><button class="btn-sm-ls b-edit">Edit</button></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Mariam Khan</td>
-                                        <td>2025-06-02</td>
-                                        <td>Girl</td>
-                                        <td>O+</td>
-                                        <td><button class="btn-sm-ls b-edit">Edit</button></td>
-                                    </tr>
+                                    <?php if (mysqli_num_rows($result) > 0):  ?>
+                                        <?php while ($child = mysqli_fetch_assoc($result)): ?>
+
+                                            <tr>
+                                                <td><?php echo htmlspecialchars($child["full_name"]); ?></td>
+                                                <td><?php echo htmlspecialchars($child["date_of_birth"]); ?></td>
+                                                <td><?php echo htmlspecialchars($child["gender"]); ?></td>
+                                                <td><?php echo htmlspecialchars($child["blood_group"]); ?></td>
+                                                <td><button class="btn-sm-ls b-edit">Edit</button></td>
+                                            </tr>
+                                        <?php endwhile; ?>
+
+                                    <?php else: ?>
+
+                                        <tr>
+                                            <td colspan="5" class="text-center">
+                                                No children registered yet.
+                                            </td>
+                                        </tr>
+
+                                    <?php endif; ?>
                                 </tbody>
+
                             </table>
                         </div>
                     </div>
@@ -81,8 +108,8 @@
                                     <label class="form-label" for="gender">Gender</label>
                                     <select class="form-select" id="gender" name="gender" required>
                                         <option value="">Choose...</option>
-                                        <option>Boy</option>
-                                        <option>Girl</option>
+                                        <option value="Male">Boy</option>
+                                        <option value="Female">Girl</option>
                                     </select>
                                     <div class="invalid-feedback">Please choose an option.</div>
                                 </div>
@@ -126,4 +153,5 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../../assets/js/main.js"></script>
 </body>
+
 </html>
