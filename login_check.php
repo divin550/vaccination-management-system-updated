@@ -17,19 +17,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $dashboard = "pages/parent/dashboard.php";
         $idColumn = "parent_id";
         $nameColumn = "full_name";
-
     } elseif ($role === "hospital") {
         $table = "hospitals";
         $dashboard = "pages/hospital/dashboard.php";
         $idColumn = "hospital_id";
         $nameColumn = "hospital_name";
-
     } elseif ($role === "admin") {
         $table = "admin";
         $dashboard = "pages/admin/dashboard.php";
         $idColumn = "admin_id";
         $nameColumn = "full_name";
-
     } else {
         die("Invalid role selected.");
     }
@@ -66,21 +63,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             // Store the correct ID according to the role
             if ($role === "parent") {
                 $_SESSION['parent_id'] = $user[$idColumn];
-
             } elseif ($role === "hospital") {
                 $_SESSION['hospital_id'] = $user[$idColumn];
-
             } elseif ($role === "admin") {
                 $_SESSION['admin_id'] = $user[$idColumn];
             }
 
             header("Location: $dashboard");
             exit();
-
         } else {
             echo "Incorrect password.";
         }
-
     } else {
         echo "No account found with this email.";
     }
