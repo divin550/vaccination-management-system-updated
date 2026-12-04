@@ -4,6 +4,7 @@
   <span class="role-chip">Hospital</span>
   <nav>
     <a class="side-link" data-nav="dashboard" href="{{root}}pages/hospital/dashboard.php"><i class="bi bi-grid-1x2-fill"></i> Dashboard</a>
+    <a class="side-link" data-nav="vaccines" href="{{root}}pages/hospital/vaccines.php"><i class="bi bi-capsule"></i> Vaccine Inventory</a>
     <a class="side-link" data-nav="appointments" href="{{root}}pages/hospital/appointments.php"><i class="bi bi-calendar2-check"></i> Appointments</a>
     <a class="side-link" data-nav="profile" href="{{root}}pages/hospital/profile.php"><i class="bi bi-building"></i> Hospital Profile</a>
   </nav>

@@ -1,12 +1,5 @@
 <?php
-
-session_start();
-
-if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'hospital') {
-    header("Location: ../../login.php");
-    exit();
-}
-
+require_once __DIR__ . '/hospital_auth.php';
 ?>
 <!DOCTYPE html>
 <html lang="en">

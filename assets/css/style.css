@@ -150,6 +150,8 @@ footer ul{list-style:none;padding:0}
 .upcoming .date{width:56px;text-align:center;background:var(--butter);border-radius:14px;padding:.3rem;font:600 1.2rem var(--font-head);line-height:1.1}.upcoming .date small{display:block;font-size:.7rem}
 .toolbar{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:space-between;align-items:center;margin-bottom:1rem}
 .toolbar .form-control,.toolbar .form-select{max-width:240px}
+.inventory-controls .form-control,.inventory-controls .form-select{width:100%;max-width:none}
+@media(min-width:576px){.inventory-controls .form-select{width:220px;flex:0 0 220px}}
 .ls-toast{position:fixed;right:1.2rem;bottom:1.2rem;z-index:2000;background:var(--deep);color:var(--text-light);padding:.8rem 1.2rem;border-radius:18px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .modal-content{border-radius:28px;border:2px solid var(--border);background:var(--card)}
 .progress-ls{height:12px;border-radius:99px;background:var(--soft-beige)}.progress-ls .bar{background:var(--success);height:100%;border-radius:99px}
