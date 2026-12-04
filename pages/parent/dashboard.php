@@ -1,12 +1,5 @@
 <?php
-
-session_start();
-
-if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'parent') {
-    header("Location: ../../login.php");
-    exit();
-}
-
+require_once __DIR__ . '/parent_auth.php';
 ?>
 <!DOCTYPE html>
 <html lang="en">

@@ -1,3 +1,6 @@
+<?php
+require_once __DIR__ . '/parent_auth.php';
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
