@@ -1,5 +1,16 @@
 <?php
+require_once __DIR__ . "/../../config/db.php";
 require_once __DIR__ . '/hospital_auth.php';
+
+$sql = "SELECT vaccine_id, vaccine_name, recommended_age
+        FROM vaccines
+        WHERE availability = 'Available'";
+
+$result = mysqli_query($con, $sql);
+
+if (!$result) {
+    die("Error fetching vaccines: " . mysqli_error($con));
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -175,14 +186,23 @@ require_once __DIR__ . '/hospital_auth.php';
                             <div class="row g-3">
                                 <div class="col-12">
                                     <label class="form-label" for="vaccineName">Vaccine name</label>
-                                    <input class="form-control" id="vaccineName" name="vaccine_name" type="text"
-                                        placeholder="e.g. BCG" required>
+                                    <select class="form-select" id="vaccineName" name="vaccine_name" required>
+                                        <option value="">Select a vaccine</option>
+                                        <option data-age="At birth">BCG</option>
+                                        <option data-age="At birth">Hepatitis B</option>
+                                        <option data-age="6 weeks">Polio (OPV)</option>
+                                        <option data-age="10 weeks">Pentavalent</option>
+                                        <option data-age="14 weeks">Pneumococcal (PCV)</option>
+                                        <option data-age="14 weeks">Rotavirus</option>
+                                        <option data-age="9 months">Measles</option>
+                                        <option data-age="2 years">Typhoid</option>
+                                    </select>
                                 </div>
 
                                 <div class="col-12">
                                     <label class="form-label" for="recommendedAge">Recommended age</label>
                                     <input class="form-control" id="recommendedAge" name="recommended_age" type="text"
-                                        placeholder="e.g. 6 weeks" required>
+                                        placeholder="Select a vaccine first" readonly>
                                 </div>
 
                                 <div class="col-12">
@@ -218,6 +238,11 @@ require_once __DIR__ . '/hospital_auth.php';
         const cancelEdit = document.getElementById("cancelEdit");
         const formTitle = document.getElementById("formTitle");
         let editingRow = null;
+
+        // Fill the read-only age field using the selected vaccine's recommended schedule.
+        vaccineName.addEventListener("change", () => {
+            recommendedAge.value = vaccineName.selectedOptions[0].dataset.age || "";
+        });
 
         // Update the three inventory summary panels from the current table rows.
         function updateSummary() {
