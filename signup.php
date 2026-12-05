@@ -26,7 +26,7 @@
                         <h2 class="mb-1">Join LittleShield</h2>
                         <p>Register as a parent or a hospital.</p>
 
-                        <form class="needs-validation" method="post" action="parent_register.php" novalidate>
+                        <form class="needs-validation" method="post" action="register.php" novalidate>
                             <input type="hidden" name="role" value="parent">
 
                             <div class="role-tabs">

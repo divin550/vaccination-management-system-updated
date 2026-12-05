@@ -90,10 +90,6 @@ $stmt = mysqli_query($con, $sql);
                                             <td><?php echo htmlspecialchars($hospital['location']); ?></td>
                                         </tr>
                                     <?php endwhile; ?>
-                                    <tr>
-                                        <td>Sunshine Children's Hospital</td>
-                                        <td>Karachi</td>
-                                    </tr>
                                 </tbody>
                             </table>
                         </div>
