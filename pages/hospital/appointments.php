@@ -106,7 +106,8 @@ $appointmentsResult = mysqli_stmt_get_result($stmt);
                                             <?php if ($appointment['status'] === 'Pending'): ?>
 
                                                 <!-- Approve or reject appointment -->
-                                                <form method="POST" action="update-appointment.php">
+                                                <form method="POST" action="update-appointment.php"
+                                                    class="d-flex flex-column align-items-center gap-2">
 
                                                     <input type="hidden" name="appointment_id"
                                                         value="<?php echo $appointment['appointment_id']; ?>">
